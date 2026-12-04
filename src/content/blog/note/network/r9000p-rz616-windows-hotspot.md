@@ -5,6 +5,7 @@ description: 记录拯救者 R9000P 的 Windows 移动热点从无法分配 IP �
 date: 2026-12-04T20:21:47+08:00
 tags: [Windows, 移动热点, Wi-Fi, RZ616, Clash]
 categories: [[笔记, 网络与架构]]
+colophon: [ai-cowrite]
 ---
 
 当年买拯救者 R9000P 2023 的时候，配置单上印着 Wi-Fi 6E，用的是联发科 MT7922。平时连路由器用着没什么感觉，直到前阵子需要开电脑热点，无意间看了一眼室友的 Y7000P，热点一开就是 1201 Mbps；轮到我这台，先是手机连上去死活拿不到 IP，好不容易修通了，详情页里居然写着 Wi-Fi 5，866 Mbps。
