@@ -30,9 +30,9 @@ site:
     - Java
     - 前端
   # breadcrumbHome: 首页  # 面包屑导航中首页的显示名称（默认: '首页'）
-  # icp:                         # ICP 备案号（可自定义链接）
-  #   text: "粤ICP备xxxxxxxxxx号"
-  #   link: "https://beian.miit.gov.cn/"
+  icp:                         # ICP 备案号（可自定义链接）
+    text: "辽ICP备2026031358号-1"
+    link: "https://beian.miit.gov.cn/"
   # Enable slug transliteration (converts CJK characters to pinyin/romaji)
   # Note: enabling this will break existing CJK URLs. Run `pnpm save-slugs` first to save old slugs into frontmatter.link
   # enableSlugTransliteration: true
