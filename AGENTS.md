@@ -390,7 +390,7 @@ Do not commit secrets from `.env`. Restart the dev server after changing `config
 
 ## Deployment
 
-Production deployment: pushes to `main` build the Docker image in `.github/workflows/docker-image.yml` (build-and-push job → GHCR `:latest` + `:<sha>`; `docs/**`-only changes skip CI, but `.md` content under `src/` does trigger it). The production host `fedora` (home server on Tailscale) runs a user-level systemd timer (`astro-deploy.timer`, every hour) that pulls `:latest`, force-recreates the container, health-gates for 120s, and auto-rolls back on failure. The former `az` (Azure HK) deploy path was removed 2026-10-17. Agents must read `docs/deploy.md` before deploying and follow it step by step; do not improvise or guess the server topology.
+Production deployment: pushes to `main` build GHCR `:latest` and `:<sha>` in `.github/workflows/docker-image.yml` (only `docs/**` changes skip CI). Beijing runs the hourly user timer `astro-deploy.timer`. Hong Kong handles public ingress. Do not deploy to Fedora. Read `docs/deploy.md` before deploying and verify the live topology.
 
 ## Resources
 
