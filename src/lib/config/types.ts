@@ -554,6 +554,12 @@ export interface UmamiConfig {
 
 export interface AnalyticsConfig {
   umami?: UmamiConfig;
+  goatcounter?: {
+    enabled: boolean;
+    endpoint: string;
+    article_page_views?: boolean;
+    footer_site_stats?: boolean;
+  };
 }
 
 // =============================================================================

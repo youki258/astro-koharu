@@ -1,6 +1,8 @@
 # 博客生产部署
 
-香港 Caddy 负责公网 HTTPS，博客和 Suite 通过云间 SSH 转发到北京。北京运行 Astro SSR、Suite、Waline 和 Umami。Fedora 不参与发布，勿恢复旧的部署定时器。个人主页独立管理。
+北京 Caddy 直接提供公网 HTTPS，运行 Astro SSR、Suite、Waline 和 GoatCounter。香港负责外部监控和异地备份。个人主页独立管理。
+
+统计服务使用 /script.js 采集，/gc/views 返回历史基线与新增浏览量。发布后检查文章和页脚，不应再依赖旧脚本覆盖或 Umami 分享接口。
 
 ## 发布与核对
 
@@ -11,7 +13,7 @@
 
 ## 故障处理
 
-拉取失败时检查 GHCR 连通性及磁盘。新容器未通过健康检查时脚本尝试回退并记录失败镜像。公网异常时分别检查北京本地响应、香港 `aliyun-blog-tunnel.service` 和 Caddy。检查日志时避免披露私有信息。
+拉取失败时检查 GHCR 连通性及磁盘。新容器未通过健康检查时脚本尝试回退并记录失败镜像。公网异常时分别检查北京本地响应、北京 Caddy 及 DNS。检查日志时避免披露私有信息。
 
 手动回退时先在北京执行 `systemctl --user disable --now astro-deploy.timer`，确认发布进程已退出。核对 `ghcr.io/youki258/astro-koharu:rollback` 对应版本后，在 `/opt/blog` 将其重新标记为同仓库的 `latest`，执行 `docker compose up -d --no-deps --pull never --force-recreate blog`。重复发布验收。确认上游版本修复后再用 `systemctl --user enable --now astro-deploy.timer` 恢复更新。
 

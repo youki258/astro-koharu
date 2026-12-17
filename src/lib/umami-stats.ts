@@ -99,6 +99,16 @@ function getWebsiteId(configuredWebsiteId: string, shareData: UmamiShareData): s
 async function fetchPageviews(config: UmamiStatsConfig): Promise<number> {
   const { baseUrl, websiteId: configuredWebsiteId, shareToken: shareSlug, path } = config;
 
+  if (configuredWebsiteId === 'goatcounter' && !shareSlug) {
+    const counts = new URL('/gc/views', baseUrl);
+    if (path) counts.searchParams.set('path', normalizePath(path));
+    const response = await fetch(counts, { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) throw new Error('Cumulative pageviews unavailable');
+    const { pageviews } = await response.json();
+    if (!Number.isSafeInteger(pageviews) || pageviews < 0) throw new Error('Invalid pageviews');
+    return pageviews;
+  }
+
   const shareData = await resolveShareData(baseUrl, shareSlug);
   const websiteId = getWebsiteId(configuredWebsiteId, shareData);
   const url = createApiUrl(shareData.apiBaseUrl, `/api/websites/${encodeURIComponent(websiteId)}/stats`);

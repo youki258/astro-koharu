@@ -390,7 +390,7 @@ Do not commit secrets from `.env`. Restart the dev server after changing `config
 
 ## Deployment
 
-Production deployment: pushes to `main` build GHCR `:latest` and `:<sha>` in `.github/workflows/docker-image.yml` (only `docs/**` changes skip CI). Beijing runs the hourly user timer `astro-deploy.timer`. Hong Kong handles public ingress. Do not deploy to Fedora. Read `docs/deploy.md` before deploying and verify the live topology.
+Production deployment: pushes to `main` build GHCR `:latest` and `:<sha>` in `.github/workflows/docker-image.yml` (only `docs/**` changes skip CI). Beijing runs the hourly user timer `astro-deploy.timer`. Beijing Caddy handles public ingress; Hong Kong monitors the site. Do not deploy to Fedora. Read `docs/deploy.md` before deploying and verify the live topology.
 
 ## Resources
 

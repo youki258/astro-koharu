@@ -63,16 +63,22 @@ export const commentConfig: CommentConfig = yamlConfig.comment || {};
 // Map YAML analytics config
 export const analyticsConfig: AnalyticsConfig = yamlConfig.analytics || {};
 
+const goat = analyticsConfig?.goatcounter;
+const goatStats = goat?.enabled && goat.endpoint ? { baseUrl: goat.endpoint, websiteId: 'goatcounter', shareToken: '' } : null;
 const _umami = analyticsConfig?.umami;
 
 /** Pre-computed site-wide pageview stats config. null when disabled or token missing. */
-export const umamiSiteStatsConfig: UmamiStatsConfig | null =
-  _umami?.enabled && _umami.statistics_display?.token && _umami.statistics_display?.footer_site_stats
+export const umamiSiteStatsConfig: UmamiStatsConfig | null = goatStats
+  ? goat?.footer_site_stats
+    ? goatStats
+    : null
+  : _umami?.enabled && _umami.statistics_display?.token && _umami.statistics_display?.footer_site_stats
     ? createUmamiStatsConfig(_umami)
     : null;
 
 /** Create per-page article stats config. Returns null when disabled or token missing. */
 export function createArticleStatsConfig(href: string): UmamiStatsConfig | null {
+  if (goatStats) return goat?.article_page_views ? { ...goatStats, path: href } : null;
   return _umami?.enabled && _umami.statistics_display?.token && _umami.statistics_display?.article_page_views
     ? createUmamiStatsConfig(_umami, href)
     : null;

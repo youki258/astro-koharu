@@ -789,14 +789,11 @@ comment:
 #   footer_site_stats: 在页脚 Site Stats 中显示全站访问量
 # -----------------------------------------------------------------------------
 analytics:
-  umami:
+  goatcounter:
     enabled: true
-    id: e7c0102c-e210-4dee-b22b-37161b87e28e
     endpoint: https://stats.youki.fun
-    statistics_display:
-      token: fjkJKdaZfadu3gtA
-      article_page_views: true
-      footer_site_stats: true
+    article_page_views: true
+    footer_site_stats: true
 
 # =============================================================================
 # SEO Configuration

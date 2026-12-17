@@ -2,8 +2,9 @@
 import { analyticsConfig } from '@constants/site-config';
 import { normalizeUrl } from '@lib/utils';
 
+const goat = analyticsConfig.goatcounter;
 const config = analyticsConfig.umami;
-const enabled = config?.enabled === true && Boolean(config.id);
+const enabled = !goat?.enabled && config?.enabled === true && Boolean(config.id);
 const endpoint = normalizeUrl(config?.endpoint) || 'https://cloud.umami.is';
 const scriptSrc = `${endpoint}/script.js`;
 const hostUrl = endpoint === 'https://cloud.umami.is' ? undefined : endpoint;
@@ -19,4 +20,7 @@ const hostUrl = endpoint === 'https://cloud.umami.is' ? undefined : endpoint;
     data-host-url={hostUrl}
     data-astro-rerun
   />
+)}
+{goat?.enabled && goat.endpoint && import.meta.env.PROD && (
+  <script is:inline defer src={new URL('/script.js', goat.endpoint).href} />
 )}

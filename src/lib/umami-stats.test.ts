@@ -31,6 +31,18 @@ function mockUmami(t: TestContext, counts: Record<string, number | { value: numb
   return { config, requests, statsRequests: () => requests.filter((url) => url.pathname.endsWith('/stats')) };
 }
 
+test('blog totals and article counts come from different cumulative counters', async (context) => {
+  const config = { baseUrl: 'https://analytics.example', websiteId: 'goatcounter', shareToken: '' };
+  context.mock.method(globalThis, 'fetch', async (input: URL) => {
+    assert.equal(input.pathname, '/gc/views');
+    const path = input.searchParams.get('path');
+    if (path) assert.equal(path, '/post/demo');
+    return Response.json({ pageviews: path ? 12 : 93 });
+  });
+  assert.equal(await getPageviews(config), 93);
+  assert.equal(await getPageviews({ ...config, path: '/post/demo/' }), 12);
+});
+
 for (const [name, counts, expected] of [
   ['slash-only hosting', { '/post/example/': 17 }, 17],
   ['slashless hosting', { '/post/example': 23 }, 23],
